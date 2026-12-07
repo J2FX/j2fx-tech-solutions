@@ -128,10 +128,11 @@ const CallToAction = () => {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-300 hover:text-white"
+                    className="font-semibold text-white hover:text-j2fx-accent"
                   >
-                    Fale com um especialista
+                    (16) 98169-9137
                   </a>
+                  <p className="text-slate-300">Atendimento 24 horas · Todo o Brasil</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -263,4 +264,3 @@ const CallToAction = () => {
 };
 
 export default CallToAction;
-

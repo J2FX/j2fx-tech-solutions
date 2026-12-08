@@ -27,8 +27,8 @@ const UseCases = () => {
       <div className="container-custom">
         <div className="mb-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-j2fx-accent">Cenários comuns</p>
-            <h2 className="text-3xl font-bold md:text-4xl">
+            <p className="mb-3 font-display text-sm font-bold uppercase tracking-[0.16em] text-j2fx-accent">Cenários comuns</p>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
               Quando a TI começa a limitar a operação, é hora de revisar a base
             </h2>
           </div>
@@ -39,9 +39,9 @@ const UseCases = () => {
 
         <div className="grid gap-6 lg:grid-cols-3">
           {useCases.map(({ icon: Icon, title, challenge, solution }) => (
-<article key={title} className="rounded-lg border border-white/10 bg-white/6 p-6 backdrop-blur ">
+            <article key={title} className="rounded-[18px] border border-white/10 bg-white/5 p-6 backdrop-blur">
               <Icon className="mb-5 h-9 w-9 text-j2fx-accent" />
-              <h3 className="mb-4 text-xl font-bold">{title}</h3>
+              <h3 className="mb-4 font-display text-xl font-extrabold">{title}</h3>
               <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-400">Desafio</p>
               <p className="mb-5 leading-7 text-slate-300">{challenge}</p>
               <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-400">Como atuamos</p>

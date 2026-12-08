@@ -54,11 +54,12 @@ export default {
 					foreground: 'hsl(var(--card-foreground))'
 				},
 				j2fx: {
-					ink: '#0F1419',
-					dark: '#0F2B46',
-					medium: '#2A6496', 
-					light: '#4D97D1',
-					accent: '#00C8FF',
+					ink: '#0A1F44',
+					dark: '#0E2A5C',
+					medium: '#12306B',
+					light: '#00C6FF',
+					accent: '#00C6FF',
+					green: '#B0FF92',
 				}
 			},
 			borderRadius: {
@@ -99,7 +100,9 @@ export default {
 				'slide-in': 'slide-in 0.5s ease-out',
 			},
 			fontFamily: {
-				'neo-tech': ['Neo Tech', 'sans-serif'],
+				sans: ['Roboto', 'system-ui', 'sans-serif'],
+				display: ['Montserrat', 'sans-serif'],
+				'neo-tech': ['Montserrat', 'sans-serif'],
 			}
 		}
 	},

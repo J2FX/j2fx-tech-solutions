@@ -19,6 +19,35 @@ const CallToAction = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const copyEmail = () => {
+    const done = () => {
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('contato@j2fx.com.br').then(done).catch(() => fallbackCopy(done));
+    } else {
+      fallbackCopy(done);
+    }
+  };
+
+  const fallbackCopy = (done: () => void) => {
+    const ta = document.createElement('textarea');
+    ta.value = 'contato@j2fx.com.br';
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      done();
+    } catch {
+      // sem acesso à área de transferência neste navegador
+    }
+    document.body.removeChild(ta);
+  };
 
   useEffect(() => {
     const applyStoredInterest = () => {
@@ -96,30 +125,33 @@ const CallToAction = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-[linear-gradient(135deg,#07111d_0%,#0f1419_55%,#123653_100%)] text-white">
+    <section id="contact" className="section-padding bg-[linear-gradient(135deg,#0A1F44_0%,#0E2A5C_55%,#12306B_100%)] text-white">
       <div className="container-custom">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-j2fx-accent">Contato</p>
-            <h2 className="mb-6 text-3xl font-bold md:text-4xl">
-              Vamos conversar sobre seu próximo projeto?
+            <p className="mb-3 font-display text-sm font-bold uppercase tracking-[0.16em] text-j2fx-accent">Contato</p>
+            <h2 className="mb-6 font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+              Vamos tirar um problema da sua operação?
             </h2>
             <p className="mb-8 text-lg leading-8 text-slate-300">
-              Você precisa de um site, sistema, automação ou apoio em TI? Conte sua ideia e receba um direcionamento sobre escopo e próximos passos.
+              Conte o que está consumindo tempo da sua equipe — atendimento, controle, vendas ou organização. A resposta é direta: se dá para resolver, a gente explica como; se não dá, a gente diz também.
             </p>
 
             <div className="space-y-5">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-md bg-white/10">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[14px] bg-white/10">
                   <Mail className="text-j2fx-accent" />
                 </div>
                 <div>
                   <h3 className="font-semibold">Email</h3>
                   <p className="text-slate-300">contato@j2fx.com.br</p>
+                  <button type="button" onClick={copyEmail} className="mt-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-white/20">
+                    {emailCopied ? 'E-mail copiado ✓' : 'Copiar e-mail'}
+                  </button>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-md bg-white/10">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[14px] bg-white/10">
                   <MessageSquare className="text-j2fx-accent" />
                 </div>
                 <div>
@@ -136,7 +168,7 @@ const CallToAction = () => {
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-md bg-white/10">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-[14px] bg-white/10">
                   <ShieldCheck className="text-j2fx-accent" />
                 </div>
                 <div>
@@ -147,8 +179,8 @@ const CallToAction = () => {
             </div>
           </div>
 
-<div className="rounded-lg border border-white/10 bg-white p-6 text-j2fx-ink shadow-2xl md:p-8 ">
-            <h3 className="mb-2 text-2xl font-bold">Solicitar orçamento</h3>
+<div className="rounded-[24px] border border-white/10 bg-white p-6 text-j2fx-ink shadow-2xl md:p-8 ">
+            <h3 className="mb-2 font-display text-2xl font-extrabold">Solicitar orçamento</h3>
             <p className="mb-6 text-slate-600">Escolha o que precisa e conte um pouco da sua ideia.</p>
 
             {submitSuccess ? (
@@ -251,7 +283,7 @@ const CallToAction = () => {
                   </div>
                 )}
 
-                <Button type="submit" className="mt-6 h-12 w-full rounded-md bg-j2fx-medium font-semibold text-white hover:bg-j2fx-ink" disabled={isSubmitting}>
+                <Button type="submit" className="mt-6 h-12 w-full rounded-full bg-j2fx-accent font-bold text-j2fx-ink hover:bg-white" disabled={isSubmitting}>
                   {isSubmitting ? 'Enviando...' : 'Enviar pedido de orçamento'}
                 </Button>
               </form>

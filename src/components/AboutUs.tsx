@@ -24,8 +24,8 @@ const AboutUs = () => {
       <div className="container-custom">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-j2fx-medium">Sobre a J2FX</p>
-            <h2 className="mb-5 text-3xl font-bold text-j2fx-ink md:text-4xl">
+            <p className="mb-3 font-display text-sm font-bold uppercase tracking-[0.16em] text-[#0077A8]">Sobre a J2FX</p>
+            <h2 className="mb-5 text-3xl font-extrabold tracking-tight text-j2fx-ink md:text-4xl">
               TI com visão de operação, segurança e crescimento
             </h2>
             <p className="leading-8 text-slate-600">
@@ -35,11 +35,11 @@ const AboutUs = () => {
 
           <div className="grid gap-4 md:grid-cols-3">
             {pillars.map(({ icon: Icon, title, description }) => (
-<article key={title} className="rounded-lg border border-slate-200 bg-slate-50 p-5 ">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-md bg-j2fx-ink text-j2fx-accent">
+              <article key={title} className="rounded-[18px] border border-slate-200 bg-white p-5 shadow-[0_10px_30px_rgba(10,31,68,0.10)]">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[14px] bg-j2fx-ink text-j2fx-accent">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mb-2 font-bold text-j2fx-ink">{title}</h3>
+                <h3 className="mb-2 font-extrabold text-j2fx-ink">{title}</h3>
                 <p className="text-sm leading-6 text-slate-600">{description}</p>
               </article>
             ))}

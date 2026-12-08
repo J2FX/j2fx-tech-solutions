@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import Segments from '@/components/Segments';
 import Portfolio from '@/components/Portfolio';
 import AboutUs from '@/components/AboutUs';
 import Services from '@/components/Services';
@@ -44,10 +45,11 @@ const Index = () => {
     <div className="flex flex-col min-h-screen">
       <Navbar />
       <Hero />
-      <Portfolio />
-      <AboutUs />
+      <Segments />
       <Services />
+      <Portfolio />
       <WorkProcess />
+      <AboutUs />
       <UseCases />
       <FAQ />
       <CallToAction />
@@ -58,5 +60,3 @@ const Index = () => {
 };
 
 export default Index;
-
-

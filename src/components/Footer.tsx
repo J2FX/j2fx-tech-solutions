@@ -6,15 +6,15 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#070d14] text-white">
+    <footer className="bg-j2fx-ink text-white">
       <div className="container-custom py-12">
         <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr_1fr]">
           <div>
             <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-j2fx-accent font-black text-j2fx-ink">
+              <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-j2fx-accent font-display text-sm font-black text-j2fx-ink">
                 J2
               </span>
-              <h2 className="text-2xl font-bold">
+              <h2 className="font-display text-2xl font-black">
                 J2FX<span className="text-j2fx-accent">.</span>
               </h2>
             </div>
@@ -22,13 +22,13 @@ const Footer = () => {
               Sites profissionais, sistemas, automações e infraestrutura de TI para empresas que querem operar melhor e crescer.
             </p>
             <div className="mt-6 flex gap-3">
-              <a href="https://www.instagram.com/j2fxtecnologia" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 transition-colors hover:bg-j2fx-medium" aria-label="Instagram">
+              <a href="https://www.instagram.com/j2fxtecnologia" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/10 transition-colors hover:bg-j2fx-medium" aria-label="Instagram">
                 <Instagram size={18} />
               </a>
-              <a href="https://www.linkedin.com/company/j2fx-tecnologia" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 transition-colors hover:bg-j2fx-medium" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/j2fx-tecnologia" target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/10 transition-colors hover:bg-j2fx-medium" aria-label="LinkedIn">
                 <Linkedin size={18} />
               </a>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 transition-colors hover:bg-j2fx-medium" aria-label="WhatsApp">
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/10 transition-colors hover:bg-j2fx-medium" aria-label="WhatsApp">
                 <MessageSquare size={18} />
               </a>
             </div>
@@ -76,5 +76,3 @@ const Footer = () => {
 };
 
 export default Footer;
-
-

@@ -87,7 +87,7 @@ export default function Panific() {
               <p className="mt-5 text-sm text-stone-600">14 dias grátis, sem cartão. Ativação pelo atendimento.</p>
             </div>
             <figure className="rounded-3xl border border-amber-100 bg-white/80 px-4 pb-6 pt-10 shadow-xl shadow-amber-900/5">
-              <img src="/panific/balcao.png" alt="Ilustração de um balcão com tablet, produtos e leitor de código de barras" width="1774" height="887" className="h-auto w-full" />
+              <img src="/panific/balcao.png" alt="Ilustração de um balcão com tablet, produtos e leitor de código de barras" width="1774" height="887" loading="lazy" decoding="async" className="h-auto w-full" />
               <figcaption className="mt-6 text-center text-sm text-stone-500">Ilustração conceitual da marca Panific.</figcaption>
               <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Áreas do sistema">
                 {['Vendas', 'Produtos', 'Caixa', 'Relatórios'].map(item => <span key={item} className="rounded-full bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800">{item}</span>)}

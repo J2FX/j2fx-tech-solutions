@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de um mural digital exibindo comunicados em uma tela">
+  <rect x="70" y="60" width="660" height="420" rx="24" fill="#0A1F44"/>
+  <rect x="92" y="82" width="616" height="376" rx="14" fill="#12365F"/>
+  <rect x="92" y="82" width="616" height="64" rx="14" fill="#00C6FF"/>
+  <rect x="116" y="104" width="220" height="18" rx="9" fill="#0A1F44"/>
+  <circle cx="668" cy="114" r="14" fill="#0A1F44"/>
+  <rect x="116" y="170" width="280" height="150" rx="12" fill="#FFFFFF"/>
+  <rect x="132" y="186" width="248" height="90" rx="8" fill="#00C6FF"/>
+  <rect x="132" y="288" width="180" height="14" rx="7" fill="#0A1F44"/>
+  <rect x="420" y="170" width="268" height="68" rx="12" fill="#B0FF92"/>
+  <rect x="436" y="190" width="150" height="14" rx="7" fill="#0A1F44"/>
+  <rect x="436" y="212" width="200" height="10" rx="5" fill="#0A1F44" opacity="0.55"/>
+  <rect x="420" y="254" width="268" height="66" rx="12" fill="#E6EAF1"/>
+  <rect x="436" y="274" width="150" height="14" rx="7" fill="#0A1F44"/>
+  <rect x="436" y="296" width="200" height="10" rx="5" fill="#0A1F44" opacity="0.55"/>
+  <rect x="116" y="344" width="572" height="90" rx="12" fill="#FFFFFF" opacity="0.12"/>
+  <circle cx="148" cy="389" r="18" fill="#B0FF92"/>
+  <rect x="178" y="374" width="220" height="14" rx="7" fill="#FFFFFF"/>
+  <rect x="178" y="398" width="150" height="10" rx="5" fill="#FFFFFF" opacity="0.6"/>
+  <rect x="540" y="368" width="120" height="42" rx="21" fill="#00C6FF"/>
+  <rect x="560" y="382" width="80" height="14" rx="7" fill="#0A1F44"/>
+  <rect x="370" y="480" width="60" height="46" fill="#0A1F44"/>
+  <rect x="300" y="522" width="200" height="14" rx="7" fill="#0A1F44"/>
+  <circle cx="700" cy="120" r="34" fill="#B0FF92"/>
+  <path d="M688 120h24M700 108v24" stroke="#0A1F44" stroke-width="8" stroke-linecap="round"/>
+</svg>

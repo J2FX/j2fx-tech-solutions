@@ -86,10 +86,11 @@ const ServiceCard = ({ icon: Icon, title, description, resolve }: ServiceCardPro
       <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm leading-6">
         <strong className="text-j2fx-ink">Resolve:</strong> <span className="text-slate-600">{resolve}</span>
       </div>
-      <a href="#contact" onClick={() => selectProjectInterest(title === 'Desenvolvimento de sites' ? 'Site ou landing page' : 'Infraestrutura, cloud e suporte')} className="mt-5 inline-flex items-center gap-2 font-semibold text-j2fx-medium hover:text-j2fx-ink">
+      <a href="#contact" onClick={() => selectProjectInterest(title === 'Desenvolvimento de sites' ? 'Site ou landing page' : 'Infraestrutura, cloud e suporte')} className="mt-5 min-h-11 inline-flex items-center gap-2 font-semibold text-j2fx-medium hover:text-j2fx-ink">
         Explorar solução
         <ArrowRight className="h-4 w-4" />
       </a>
+      <a className="ml-3 inline-flex min-h-11 items-center font-semibold text-green-800" href={`https://wa.me/5516981699137?text=${encodeURIComponent('Olá! Quero conversar sobre ' + title)}`}>WhatsApp</a>
     </article>
   );
 };
@@ -129,7 +130,7 @@ const Services = () => {
           ))}
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-wrap gap-6 [&>article]:flex-[1_1_19rem]">
           {visibleServices.map((service) => (
             <ServiceCard key={service.title} {...service} />
           ))}

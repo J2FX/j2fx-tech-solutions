@@ -2,7 +2,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { projects } from '@/data/projects';
 
 const stageStyles: Record<string, string> = {
-  'Em piloto': 'bg-[#FFF3CD] text-[#7A5A00]',
+  'Disponível': 'bg-green-100 text-green-900',
   'Em desenvolvimento': 'bg-[#DDF3FF] text-[#005B7A]',
   'Escopo proposto': 'bg-[#E9E2FF] text-[#4B2E9E]',
 };
@@ -16,8 +16,8 @@ export default function Portfolio() {
         <p className="text-lg leading-8 text-slate-300">Além dos serviços sob encomenda, a J2FX desenvolve produtos próprios. O estágio de cada um está indicado com transparência — sem promessa além do que já existe.</p>
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map(({ slug, name, category, icon: Icon, color, stage, image, summary, features, audience, website }) => <article key={slug} className="flex flex-col overflow-hidden rounded-[20px] bg-white text-slate-800 shadow-xl">
-          {image ? <div className="aspect-[16/10] overflow-hidden bg-j2fx-dark"><img src={image} alt={`Ilustração do projeto ${name}`} loading="lazy" className="h-full w-full object-cover" /></div> : <div className={`flex min-h-40 items-center gap-5 p-7 ${color}`}><Icon size={44} strokeWidth={1.5} aria-hidden="true" /><div><p className="text-xs font-semibold uppercase tracking-wider">{category}</p><h3 className="mt-2 font-display text-2xl font-bold">{name}</h3></div></div>}
+        {projects.map(({ slug, name, stage, image, summary, features, audience, website }) => <article key={slug} className="flex flex-col overflow-hidden rounded-[20px] bg-white text-slate-800 shadow-xl">
+          <div className="aspect-[16/10] overflow-hidden bg-j2fx-dark"><img src={image} alt={`Ilustração do projeto ${name}`} loading="lazy" className="h-full w-full object-cover" /></div>
           <div className="flex flex-1 flex-col gap-3 p-6">
             {stage && <span className={`inline-flex self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${stageStyles[stage] ?? 'bg-slate-100 text-slate-600'}`}>{stage}</span>}
             <h3 className="font-display text-xl font-extrabold text-j2fx-ink">{name}</h3>
@@ -29,6 +29,10 @@ export default function Portfolio() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2"><a href={`/projetos/${slug}`} className="inline-flex min-h-12 items-center gap-2 font-semibold text-j2fx-medium">Conhecer projeto <ArrowRight size={18} aria-hidden="true" /></a>{website && <a href={website} target="_blank" rel="noopener noreferrer" aria-label={`Acessar ${name} (abre em nova aba)`} className="inline-flex min-h-12 items-center gap-2 font-semibold text-j2fx-medium">Acessar projeto <ExternalLink size={16} aria-hidden="true" /></a>}</div>
           </div>
         </article>)}
+        <div className="flex flex-col items-start justify-center gap-6 rounded-[20px] border border-j2fx-accent/60 bg-j2fx-dark p-8">
+          <h3 className="font-display text-3xl font-bold">Tem um problema parecido?</h3>
+          <a href="https://wa.me/5516981699137?text=Ol%C3%A1!%20Vi%20os%20produtos%20da%20J2FX%20e%20tenho%20um%20problema%20parecido." className="btn-primary">Fale com a J2FX <ArrowRight aria-hidden="true" /></a>
+        </div>
       </div>
     </div>
   </section>;

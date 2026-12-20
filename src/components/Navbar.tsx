@@ -24,7 +24,7 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={`fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-j2fx-ink text-white transition-all duration-300 ${
+    <nav className={`fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-j2fx-ink text-white  ${
       isScrolled ? 'py-3 shadow-xl' : 'py-4'
     }`}>
       <div className="container-custom flex items-center justify-between">
@@ -48,7 +48,7 @@ const Navbar = () => {
               {link.name}
             </a>
           ))}
-          <Button asChild className="ml-2 rounded-full bg-[#1FAF54] font-bold text-white hover:bg-[#128C3E]">
+          <Button asChild className="ml-2 rounded-full bg-[#10783C] font-bold text-white hover:bg-[#09582D]">
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               <MessageSquare className="mr-2 h-4 w-4" />
               WhatsApp
@@ -57,7 +57,7 @@ const Navbar = () => {
         </div>
 
         <button
-          className="rounded-md p-2 text-white lg:hidden"
+          className="min-w-11 rounded-md p-2 text-white lg:hidden"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
         >
@@ -77,7 +77,7 @@ const Navbar = () => {
                   {link.name}
                 </a>
               ))}
-              <Button asChild className="self-start rounded-full bg-[#1FAF54] font-bold text-white hover:bg-[#128C3E]">
+              <Button asChild className="self-start rounded-full bg-[#10783C] font-bold text-white hover:bg-[#09582D]">
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>
                   <MessageSquare className="mr-2 h-4 w-4" />
                   WhatsApp

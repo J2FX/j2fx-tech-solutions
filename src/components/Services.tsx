@@ -1,3 +1,5 @@
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useReveal } from './reveal';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -77,7 +79,7 @@ const filters: { key: 'all' | ServiceCategory; label: string }[] = [
 
 const ServiceCard = ({ icon: Icon, title, description, resolve }: ServiceCardProps) => {
   return (
-    <article className="group rounded-[18px] border border-slate-200 bg-white p-6 shadow-[0_10px_30px_rgba(10,31,68,0.10)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="h-full rounded-[18px] border border-slate-200 bg-white p-6 shadow-[0_10px_30px_rgba(10,31,68,0.10)]">
       <div className="mb-4 flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-j2fx-ink text-j2fx-accent">
         <Icon className="h-6 w-6" />
       </div>
@@ -99,6 +101,8 @@ const Services = () => {
   const [filter, setFilter] = useState<'all' | ServiceCategory>('all');
   const visibleServices = filter === 'all' ? services : services.filter((service) => service.category === filter);
 
+  const reduced = useReducedMotion();
+  const reveal = useReveal();
   return (
     <section id="services" className="section-padding">
       <div className="container-custom">
@@ -130,10 +134,20 @@ const Services = () => {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-6 [&>article]:flex-[1_1_19rem]">
-          {visibleServices.map((service) => (
-            <ServiceCard key={service.title} {...service} />
-          ))}
+        <div className="flex flex-wrap relative gap-6">
+          <AnimatePresence mode="popLayout">
+            {visibleServices.map((service, index) => (
+              <motion.div
+                key={service.title}
+                className="flex-[1_1_19rem]"
+                layout={reduced ? false : 'position'}
+                {...reveal(index)}
+                exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.15 } }}
+              >
+                <ServiceCard {...service} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>

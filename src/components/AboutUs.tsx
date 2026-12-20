@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { useReveal } from './reveal';
 import { ClipboardCheck, Cpu, ShieldCheck } from 'lucide-react';
 
 const pillars = [
@@ -19,6 +21,7 @@ const pillars = [
 ];
 
 const AboutUs = () => {
+  const reveal = useReveal();
   return (
     <section id="about" className="section-padding bg-white">
       <div className="container-custom">
@@ -34,14 +37,14 @@ const AboutUs = () => {
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {pillars.map(({ icon: Icon, title, description }) => (
-              <article key={title} className="rounded-[18px] border border-slate-200 bg-white p-5 shadow-[0_10px_30px_rgba(10,31,68,0.10)]">
+            {pillars.map(({ icon: Icon, title, description }, index) => (
+              <motion.article {...reveal(index)} key={title} className="rounded-[18px] border border-slate-200 bg-white p-5 shadow-[0_10px_30px_rgba(10,31,68,0.10)]">
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[14px] bg-j2fx-ink text-j2fx-accent">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="mb-2 font-extrabold text-j2fx-ink">{title}</h3>
                 <p className="text-sm leading-6 text-slate-600">{description}</p>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>

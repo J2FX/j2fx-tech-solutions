@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { useReveal } from './reveal';
 import { AlertTriangle, ArrowRight, Building2, ServerCrash } from 'lucide-react';
 
 const useCases = [
@@ -22,6 +24,7 @@ const useCases = [
 ];
 
 const UseCases = () => {
+  const reveal = useReveal();
   return (
     <section className="section-padding bg-j2fx-ink text-white">
       <div className="container-custom">
@@ -38,15 +41,15 @@ const UseCases = () => {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
-          {useCases.map(({ icon: Icon, title, challenge, solution }) => (
-            <article key={title} className="rounded-[18px] border border-white/10 bg-white/5 p-6 backdrop-blur">
+          {useCases.map(({ icon: Icon, title, challenge, solution }, index) => (
+            <motion.article {...reveal(index)} key={title} className="rounded-[18px] border border-white/10 bg-white/5 p-6 backdrop-blur">
               <Icon className="mb-5 h-9 w-9 text-j2fx-accent" />
               <h3 className="mb-4 font-display text-xl font-extrabold">{title}</h3>
               <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-400">Desafio</p>
               <p className="mb-5 leading-7 text-slate-300">{challenge}</p>
               <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-400">Como atuamos</p>
               <p className="leading-7 text-slate-200">{solution}</p>
-            </article>
+            </motion.article>
           ))}
         </div>
 

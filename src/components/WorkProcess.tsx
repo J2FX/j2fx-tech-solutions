@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { useReveal } from './reveal';
 const steps = [
   {
     title: 'Diagnóstico',
@@ -18,6 +20,7 @@ const steps = [
 ];
 
 const WorkProcess = () => {
+  const reveal = useReveal();
   return (
     <section id="process" className="section-padding">
       <div className="container-custom">
@@ -35,13 +38,13 @@ const WorkProcess = () => {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map(({ title, description }, index) => (
-            <article key={title} className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-[0_10px_30px_rgba(10,31,68,0.10)]">
+            <motion.article {...reveal(index)} key={title} className="rounded-[18px] border border-slate-200 bg-white p-6 shadow-[0_10px_30px_rgba(10,31,68,0.10)]">
               <div className="mb-4 flex h-[42px] w-[42px] items-center justify-center rounded-full bg-j2fx-accent font-display text-base font-black text-j2fx-ink">
                 {index + 1}
               </div>
               <h3 className="mb-2 text-lg font-extrabold text-j2fx-ink">{title}</h3>
               <p className="leading-7 text-slate-600">{description}</p>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

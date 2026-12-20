@@ -50,7 +50,11 @@ export default function FAQ() {
           </p>
         </div>
 
-        <Accordion type="single" collapsible className="rounded-2xl border border-slate-200 bg-white px-5 shadow-[0_10px_30px_rgba(10,31,68,0.08)]">
+        {typeof window === 'undefined' ? (
+          <div>{faqs.map(({ question, answer }) => (
+            <details key={question}><summary>{question}</summary>{answer}</details>
+          ))}</div>
+        ) : <Accordion type="single" collapsible className="rounded-2xl border border-slate-200 bg-white px-5 shadow-[0_10px_30px_rgba(10,31,68,0.08)]">
           {faqs.map((faq, index) => (
             <AccordionItem key={faq.question} value={`item-${index}`} className="border-slate-200">
               <AccordionTrigger className="text-left font-display text-base font-bold text-j2fx-ink hover:text-j2fx-medium hover:no-underline">
@@ -61,7 +65,7 @@ export default function FAQ() {
               </AccordionContent>
             </AccordionItem>
           ))}
-        </Accordion>
+        </Accordion>}
       </div>
     </section>
   );

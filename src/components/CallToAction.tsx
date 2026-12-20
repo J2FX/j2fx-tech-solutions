@@ -193,7 +193,7 @@ const CallToAction = () => {
               <form
                 name="contact"
                 method="POST"
-                data-netlify="true"
+                data-netlify={typeof window === 'undefined' ? undefined : 'true'}
                 netlify-honeypot="bot-field"
                 onSubmit={handleSubmit}
               >

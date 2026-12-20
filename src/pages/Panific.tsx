@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRight, Barcode, Check, ClipboardList, LineChart, MessageCircle, Smartphone, Users, Wallet } from 'lucide-react';
+import { panificUrl } from '@/data/projects';
 import './panific.css';
 
 const whatsappUrl = `https://wa.me/5516981699137?text=${encodeURIComponent('Olá! Quero solicitar a ativação do teste grátis de 14 dias do Panific para meu estabelecimento. Gostaria de conhecer a oferta de lançamento de R$ 49,90/mês.')}`;
@@ -65,6 +66,7 @@ export default function Panific() {
         <nav aria-label="Navegação Panific" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
           <a href="/panific" aria-label="Panific — início"><img src="/panific/logo.webp" alt="Panific" width="2172" height="724" className="w-52" /></a>
           <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+            <a href={panificUrl} className="panific-nav-link text-amber-800">Acessar Panific</a>
             <a href="#recursos" className="panific-nav-link">Recursos</a>
             <a href="#preco" className="panific-nav-link">Preço</a>
             <a href="#duvidas" className="panific-nav-link">Dúvidas</a>

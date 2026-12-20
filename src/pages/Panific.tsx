@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRight, Barcode, Check, ClipboardList, LineChart, MessageCircle, Smartphone, Users, Wallet } from 'lucide-react';
+import { panificUrl } from '@/data/projects';
 import './panific.css';
 
 const whatsappUrl = `https://wa.me/5516981699137?text=${encodeURIComponent('Olá! Quero solicitar a ativação do teste grátis de 14 dias do Panific para meu estabelecimento. Gostaria de conhecer a oferta de lançamento de R$ 49,90/mês.')}`;
@@ -63,8 +64,9 @@ export default function Panific() {
       <a href="#panific-content" className="sr-only focus:not-sr-only focus:block focus:p-4">Pular para o conteúdo</a>
       <header className="border-b border-stone-200 bg-white">
         <nav aria-label="Navegação Panific" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
-          <a href="/panific" aria-label="Panific — início"><img src="/panific/logo.png" alt="Panific" width="2172" height="724" className="w-52" /></a>
+          <a href="/panific" aria-label="Panific — início"><img src="/panific/logo.webp" alt="Panific" width="2172" height="724" className="w-52" /></a>
           <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+            <a href={panificUrl} className="panific-nav-link text-amber-800">Acessar Panific</a>
             <a href="#recursos" className="panific-nav-link">Recursos</a>
             <a href="#preco" className="panific-nav-link">Preço</a>
             <a href="#duvidas" className="panific-nav-link">Dúvidas</a>
@@ -78,7 +80,7 @@ export default function Panific() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
             <div>
               <p className="mb-6 inline-flex rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800">Pequenos e médios negócios · por J2FX</p>
-              <h1 className="text-4xl font-bold leading-tight tracking-tight text-stone-950 sm:text-5xl lg:text-6xl">Ainda anota vendas no papel?<br /><span className="text-amber-700">Controle suas vendas pelo celular.</span></h1>
+              <h1 className="text-4xl font-bold leading-tight tracking-tight text-stone-950 sm:text-5xl lg:text-6xl">Feche o caixa pelo celular.<br /><span className="text-amber-700">Sem mudar o jeito de atender.</span></h1>
               <p className="mt-6 max-w-lg text-lg leading-8 text-stone-600">Para pequenos e médios negócios de diferentes segmentos que ainda usam cadernos e folhas para anotar vendas. Com o Panific, registre cada venda, organize seus produtos e acompanhe o caixa pelo celular ou computador.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="#preco" className="panific-primary">Conhecer o plano <ArrowRight size={18} aria-hidden="true" /></a>
@@ -87,7 +89,7 @@ export default function Panific() {
               <p className="mt-5 text-sm text-stone-600">14 dias grátis, sem cartão. Ativação pelo atendimento.</p>
             </div>
             <figure className="rounded-3xl border border-amber-100 bg-white/80 px-4 pb-6 pt-10 shadow-xl shadow-amber-900/5">
-              <img src="/panific/balcao.png" alt="Ilustração de um balcão com tablet, produtos e leitor de código de barras" width="1774" height="887" className="h-auto w-full" />
+              <img src="/panific/balcao.webp" alt="Ilustração de um balcão com tablet, produtos e leitor de código de barras" width="1774" height="887" loading="lazy" decoding="async" className="h-auto w-full" />
               <figcaption className="mt-6 text-center text-sm text-stone-500">Ilustração conceitual da marca Panific.</figcaption>
               <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Áreas do sistema">
                 {['Vendas', 'Produtos', 'Caixa', 'Relatórios'].map(item => <span key={item} className="rounded-full bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800">{item}</span>)}

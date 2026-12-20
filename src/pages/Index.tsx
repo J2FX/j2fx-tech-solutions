@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { motion, useReducedMotion, useScroll } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import Segments from '@/components/Segments';
 import Portfolio from '@/components/Portfolio';
 import AboutUs from '@/components/AboutUs';
 import Services from '@/components/Services';
@@ -12,42 +13,19 @@ import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
 const Index = () => {
-  useEffect(() => {
-    // Função para animar elementos quando entrarem na viewport
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    };
-
-    // Configurar o Intersection Observer
-    const observer = new IntersectionObserver(handleIntersection, {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.3,
-    });
-
-    // Aplicar a todos os elementos com a classe animate-on-scroll
-    document.querySelectorAll('.animate-on-scroll').forEach(element => {
-      observer.observe(element);
-    });
-
-    return () => {
-      // Limpar o observer quando o componente for desmontado
-      observer.disconnect();
-    };
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const reduced = useReducedMotion();
 
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
+      {!reduced && <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-j2fx-accent" style={{ scaleX: scrollYProgress }} />}
       <Hero />
-      <Portfolio />
-      <AboutUs />
+      <Segments />
       <Services />
+      <Portfolio />
       <WorkProcess />
+      <AboutUs />
       <UseCases />
       <FAQ />
       <CallToAction />
@@ -58,5 +36,3 @@ const Index = () => {
 };
 
 export default Index;
-
-

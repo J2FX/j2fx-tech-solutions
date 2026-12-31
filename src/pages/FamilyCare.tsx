@@ -38,9 +38,14 @@ export default function FamilyCare() {
             <Logo className="rounded-xl bg-emerald-800 p-2 text-white" size={40} aria-hidden="true" />
             FamilyCare
           </a>
-          <a href="/#projects" className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800">
-            Projetos J2FX <ArrowRight size={17} aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
+            <a href="/#projects" className="inline-flex items-center gap-2 text-emerald-800">
+              Projetos J2FX <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <a href={familyCare.website} className="inline-flex items-center rounded-full bg-emerald-800 px-5 text-white hover:bg-emerald-900">
+              Acessar FamilyCare
+            </a>
+          </div>
         </nav>
       </header>
       <main>

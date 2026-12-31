@@ -4,6 +4,7 @@ export const panificUrl = 'https://panific.j2fx.com.br/';
 
 export const familyCare = {
   slug: 'familycare',
+  website: 'https://familycare.j2fx.com.br/',
   name: 'FamilyCare',
   category: 'Cuidado compartilhado',
   icon: HeartHandshake,
@@ -25,7 +26,7 @@ export const projects = [
   { slug: 'corretor-360', website: 'https://corretor.j2fx.com.br/login', name: 'Corretor-360', category: 'Gestão imobiliária', icon: Building2, color: 'bg-indigo-50 text-indigo-900', stage: 'Em desenvolvimento', image: '/projetos/corretor-360.svg', summary: 'Clientes, imóveis e negociações em uma operação organizada.', problem: 'Contatos, visitas e informações financeiras espalhados dificultam o acompanhamento de uma negociação.', solution: 'Um CRM web pensado para o celular, com carteira de imóveis, clientes, agenda e visão comercial e financeira.', features: ['Gestão de clientes e imóveis com imagens', 'Agenda de visitas e compromissos', 'Funil de negociações', 'Comissões e parcerias', 'Dashboard financeiro e operacional'], audience: 'Corretores imobiliários e pequenas imobiliárias.', note: 'Condições de acesso e demonstração são confirmadas pelo atendimento.' },
   { slug: 'perfect-teams', website: 'https://futmatch.j2fx.com.br/', name: 'Perfect Teams', category: 'Organização esportiva', icon: Trophy, color: 'bg-emerald-50 text-emerald-900', stage: 'Acesso pelo site', image: '/projetos/perfect-teams.svg', summary: 'Da confirmação de presença ao apito final.', problem: 'Organizar a turma, montar times e acompanhar mensalidades em conversas dispersas toma tempo do organizador.', solution: 'Um gestor de turmas de futebol com presença, sorteio de times e ferramentas para conduzir o dia do jogo.', features: ['Turmas e convites por link ou código', 'Confirmação de presença e ordem de chegada', 'Sorteio de times com critérios de equilíbrio', 'Cronômetro, placar e substituições', 'Mensalidades e histórico financeiro'], audience: 'Organizadores e participantes de turmas de futebol.', note: 'O foco atual é futebol. Outros esportes e novas ferramentas de cobrança seguem no planejamento.' },
   { slug: 'chat-bot', name: 'Chat Bot', category: 'Automação de atendimento', icon: Bot, color: 'bg-sky-50 text-sky-900', stage: 'Sob demanda', image: '/projetos/chat-bot.svg', summary: 'Um primeiro atendimento com perguntas e próximos passos claros.', problem: 'Perguntas repetidas e contatos sem contexto ocupam o tempo de quem precisa atender e vender.', solution: 'Fluxos de atendimento por WhatsApp para coletar informações iniciais e encaminhar a conversa para uma pessoa.', features: ['Respostas a perguntas frequentes', 'Coleta de informações do interessado', 'Qualificação inicial de contatos', 'Encaminhamento para atendimento humano'], audience: 'Negócios que precisam organizar o primeiro contato. A solução imobiliária tem uma apresentação própria.', note: 'O fluxo e os recursos são definidos conforme o projeto.', landing: '/bot-imobiliario-franca' },
-  { ...familyCare, website: undefined },
+  familyCare,
 ];
 
 export function selectProjectInterest(interest: string) {

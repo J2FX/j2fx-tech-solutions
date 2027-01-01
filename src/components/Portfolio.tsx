@@ -32,7 +32,7 @@ export default function Portfolio() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2"><a href={slug === "familycare" ? landing : `/projetos/${slug}`} className="inline-flex min-h-12 items-center gap-2 font-semibold text-j2fx-medium">Conhecer projeto <ArrowRight size={18} aria-hidden="true" /></a>{website && <a href={website} target="_blank" rel="noopener noreferrer" aria-label={`Acessar ${name} (abre em nova aba)`} className="inline-flex min-h-12 items-center gap-2 font-semibold text-j2fx-medium">Acessar projeto <ExternalLink size={16} aria-hidden="true" /></a>}</div>
           </div>
         </motion.article>)}
-        <motion.div {...reveal(projects.length)} className="col-span-full flex flex-col items-start justify-between sm:flex-row sm:items-center gap-6 rounded-[20px] border border-j2fx-accent/60 bg-j2fx-dark p-8">
+        <motion.div {...reveal(projects.length)} className="flex flex-col items-start justify-center gap-6 rounded-[20px] border border-j2fx-accent/60 bg-j2fx-dark p-8 lg:col-span-2 lg:items-center lg:text-center">
           <h3 className="font-display text-3xl font-bold">Tem um problema parecido?</h3>
           <a href="https://wa.me/5516981699137?text=Ol%C3%A1!%20Vi%20os%20produtos%20da%20J2FX%20e%20tenho%20um%20problema%20parecido." className="btn-primary">Fale com a J2FX <ArrowRight aria-hidden="true" /></a>
         </motion.div>
